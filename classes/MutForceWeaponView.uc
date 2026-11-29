@@ -1,7 +1,7 @@
 class MutForceWeaponView extends mutator config(ForceWeaponView);
 
-var config array<name> ForceSmallWeaponsOff[25];
-var config array<name> ForceThirdPerson[25];
+var config array<class<Weapon> > ForceSmallWeaponsOff[25];
+var config array<class<Weapon> > ForceThirdPerson[25];
 
 replication
 {
@@ -28,7 +28,7 @@ simulated function tick(float dt)
         PC.bSmallWeapons = true; // Default state if no match is found
         for(i = 0; i < ArrayCount(ForceSmallWeaponsOff); i++)
         {
-            if(PC.Pawn.Weapon.IsA(ForceSmallWeaponsOff[i]))
+            if(ForceSmallWeaponsOff[i] != None && ClassIsChildOf(PC.Pawn.Weapon.Class, ForceSmallWeaponsOff[i]))
             {
                 PC.bSmallWeapons = false;
                 break; // Stop looping immediately
@@ -42,7 +42,7 @@ simulated function tick(float dt)
         PC.bBehindView = false; // Default state if no match is found
         for(j = 0; j < ArrayCount(ForceThirdPerson); j++)
         {
-            if(PC.Pawn.Weapon.IsA(ForceThirdPerson[j]))
+            if(ForceThirdPerson[j] != None && ClassIsChildOf(PC.Pawn.Weapon.Class, ForceThirdPerson[j]))
             {
                 PC.bBehindView = true;
                 break; // Stop looping immediately
@@ -56,7 +56,5 @@ defaultproperties
 {
 bAlwaysRelevant=true
 RemoteRole=Role_SimulatedProxy
-ForceSmallWeaponsOff(0)=SomeWeapon
-ForceThirdPerson(0)=SomeWeapon
 FriendlyName="Force Weapon View"
 }
